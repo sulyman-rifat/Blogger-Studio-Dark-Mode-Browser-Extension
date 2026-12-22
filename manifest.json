@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Blogger Studio Dark Mode",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Eye-friendly dark mode for Blogger's dashboard, layout editor, and post composer with instant presets and zero white flash.",
   "permissions": [
     "storage"
