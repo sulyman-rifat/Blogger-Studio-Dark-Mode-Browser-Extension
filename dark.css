@@ -1,0 +1,98 @@
+/* Blogger Studio Dark Mode — zero-flash filter theme with media preservation */
+:root {
+  --bdm-brightness: 0.94;
+  --bdm-contrast: 0.96;
+  --bdm-invert: 0.90;
+  --bdm-sepia: 0.0;
+}
+
+html[data-bdm-active="true"][data-bdm-preset="slate"] {
+  --bdm-invert: 0.90;
+  --bdm-contrast: 0.96;
+  --bdm-sepia: 0.0;
+}
+
+html[data-bdm-active="true"][data-bdm-preset="midnight"] {
+  --bdm-invert: 0.96;
+  --bdm-contrast: 1.03;
+  --bdm-sepia: 0.0;
+}
+
+html[data-bdm-active="true"][data-bdm-preset="warm"] {
+  --bdm-invert: 0.89;
+  --bdm-contrast: 0.95;
+  --bdm-sepia: 0.22;
+}
+
+/* Main page inversion */
+html[data-bdm-active="true"] {
+  background-color: #ffffff !important;
+  color-scheme: dark !important;
+  filter: invert(var(--bdm-invert)) hue-rotate(180deg) sepia(var(--bdm-sepia)) contrast(var(--bdm-contrast)) brightness(var(--bdm-brightness)) !important;
+}
+
+/* Preserve real photos, avatars, videos, charts, and media colors */
+html[data-bdm-active="true"] img,
+html[data-bdm-active="true"] picture,
+html[data-bdm-active="true"] video,
+html[data-bdm-active="true"] canvas,
+html[data-bdm-active="true"] embed,
+html[data-bdm-active="true"] object,
+html[data-bdm-active="true"] [style*="background-image"]:not(input):not(button),
+html[data-bdm-active="true"] .gb_A,
+html[data-bdm-active="true"] .gb_d,
+html[data-bdm-active="true"] .goog-palette {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+
+/* Avoid double-inverting images nested inside other preserved containers */
+html[data-bdm-active="true"] picture img,
+html[data-bdm-active="true"] [style*="background-image"] img,
+html[data-bdm-active="true"] .gb_A img,
+html[data-bdm-active="true"] .gb_d img {
+  filter: none !important;
+}
+
+/* Keep Google Blogger Theme/Preview iframes natural (they already show real blog colors) */
+html[data-bdm-active="true"] iframe:not(.editable):not([title*="Compose"]):not([aria-label*="Compose"]) {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+
+/* Optional: Keep the post composer writing canvas light while UI stays dark */
+html[data-bdm-active="true"][data-bdm-light-editor="true"] iframe.editable,
+html[data-bdm-active="true"][data-bdm-light-editor="true"] .CodeMirror,
+html[data-bdm-active="true"][data-bdm-light-editor="true"] textarea.blogger-editor-html {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+
+/* Subtle polish for scrollbars & selection */
+html[data-bdm-active="true"] ::selection {
+  background: rgba(13, 148, 136, 0.35) !important;
+}
+
+/* Subtle dark-mode indicator toast when toggled with Alt+Shift+D */
+#bdm-toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 2147483647;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #f8fafc;
+  font: 600 13px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(45, 212, 191, 0.45);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+  filter: invert(1) hue-rotate(180deg);
+}
+html:not([data-bdm-active="true"]) #bdm-toast {
+  filter: none;
+}
+#bdm-toast.bdm-show {
+  opacity: 1;
+  transform: translateY(0);
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blogger Studio Dark Mode</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="card">
+    <header class="head">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="Logo" class="logo" />
+        <div>
+          <h1>Blogger Dark</h1>
+          <p class="sub">Studio Theme</p>
+        </div>
+      </div>
+      <label class="switch" title="Toggle Dark Mode">
+        <input type="checkbox" id="toggle-enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="section">
+      <span class="label">Theme Preset</span>
+      <div class="presets">
+        <button class="preset" data-preset="slate">
+          <span class="swatch swatch-slate"></span>
+          <span>Slate</span>
+        </button>
+        <button class="preset" data-preset="midnight">
+          <span class="swatch swatch-midnight"></span>
+          <span>Midnight</span>
+        </button>
+        <button class="preset" data-preset="warm">
+          <span class="swatch swatch-warm"></span>
+          <span>Warm Dim</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="row">
+        <span class="label">Brightness</span>
+        <span class="val" id="brightness-val">94%</span>
+      </div>
+      <input type="range" id="brightness" min="75" max="105" step="1" value="94" />
+    </section>
+
+    <section class="section">
+      <label class="check-row">
+        <input type="checkbox" id="toggle-light-editor" />
+        <span>Keep post writing canvas light</span>
+      </label>
+    </section>
+
+    <footer class="foot">
+      <span>Shortcut:</span>
+      <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
