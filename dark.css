@@ -31,31 +31,47 @@ html[data-bdm-active="true"] {
   filter: invert(var(--bdm-invert)) hue-rotate(180deg) sepia(var(--bdm-sepia)) contrast(var(--bdm-contrast)) brightness(var(--bdm-brightness)) !important;
 }
 
-/* Preserve real photos, avatars, videos, charts, and media colors */
+/* Preserve real photos, avatars, videos, charts, and color pickers ONLY.
+   Do NOT target Google One Bar wrapper classes (.gb_A, .gb_d) — they contain
+   the blog/app title text and double-inverting them turns titles dark. */
 html[data-bdm-active="true"] img,
 html[data-bdm-active="true"] picture,
 html[data-bdm-active="true"] video,
 html[data-bdm-active="true"] canvas,
 html[data-bdm-active="true"] embed,
 html[data-bdm-active="true"] object,
-html[data-bdm-active="true"] [style*="background-image"]:not(input):not(button),
-html[data-bdm-active="true"] .gb_A,
-html[data-bdm-active="true"] .gb_d,
 html[data-bdm-active="true"] .goog-palette {
   filter: invert(1) hue-rotate(180deg) !important;
 }
 
-/* Avoid double-inverting images nested inside other preserved containers */
-html[data-bdm-active="true"] picture img,
-html[data-bdm-active="true"] [style*="background-image"] img,
-html[data-bdm-active="true"] .gb_A img,
-html[data-bdm-active="true"] .gb_d img {
+/* Preserve inline background-image thumbnails only when they aren't text/heading/bar containers */
+html[data-bdm-active="true"] div[style*="background-image"]:empty,
+html[data-bdm-active="true"] span[style*="background-image"]:empty,
+html[data-bdm-active="true"] a[style*="background-image"]:empty {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+
+/* Keep Google Blogger Theme/Preview iframes natural (they show real blog colors) */
+html[data-bdm-active="true"] iframe:not(.editable):not([title*="Compose"]):not([aria-label*="Compose"]) {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+
+/* Never double-invert headings, blog titles, inputs, or nav labels */
+html[data-bdm-active="true"] h1,
+html[data-bdm-active="true"] h2,
+html[data-bdm-active="true"] h3,
+html[data-bdm-active="true"] input,
+html[data-bdm-active="true"] textarea,
+html[data-bdm-active="true"] [role="heading"],
+html[data-bdm-active="true"] header a:not(:has(img)),
+html[data-bdm-active="true"] header span:not(:empty) {
   filter: none !important;
 }
 
-/* Keep Google Blogger Theme/Preview iframes natural (they already show real blog colors) */
-html[data-bdm-active="true"] iframe:not(.editable):not([title*="Compose"]):not([aria-label*="Compose"]) {
-  filter: invert(1) hue-rotate(180deg) !important;
+/* Avoid double-inverting images nested inside other preserved containers */
+html[data-bdm-active="true"] picture img,
+html[data-bdm-active="true"] [style*="background-image"]:empty img {
+  filter: none !important;
 }
 
 /* Optional: Keep the post composer writing canvas light while UI stays dark */
@@ -65,7 +81,7 @@ html[data-bdm-active="true"][data-bdm-light-editor="true"] textarea.blogger-edit
   filter: invert(1) hue-rotate(180deg) !important;
 }
 
-/* Subtle polish for scrollbars & selection */
+/* Subtle polish for selection */
 html[data-bdm-active="true"] ::selection {
   background: rgba(13, 148, 136, 0.35) !important;
 }
