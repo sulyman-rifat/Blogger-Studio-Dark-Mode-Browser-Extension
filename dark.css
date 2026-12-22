@@ -24,16 +24,39 @@ html[data-bdm-active="true"][data-bdm-preset="warm"] {
   --bdm-sepia: 0.22;
 }
 
-/* Main page inversion */
+/* Main page inversion.
+   CRITICAL: keep color-scheme: light so Chrome doesn't pre-turn <input>/<textarea>
+   text white BEFORE the invert() filter flips it right back to black! */
 html[data-bdm-active="true"] {
   background-color: #ffffff !important;
-  color-scheme: dark !important;
+  color-scheme: light !important;
   filter: invert(var(--bdm-invert)) hue-rotate(180deg) sepia(var(--bdm-sepia)) contrast(var(--bdm-contrast)) brightness(var(--bdm-brightness)) !important;
 }
 
+/* Force crisp dark source colors on inputs & titles so invert() turns them light */
+html[data-bdm-active="true"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+html[data-bdm-active="true"] textarea,
+html[data-bdm-active="true"] select {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  caret-color: #0d9488 !important;
+}
+
+html[data-bdm-active="true"] input::placeholder,
+html[data-bdm-active="true"] textarea::placeholder {
+  color: #4b5563 !important;
+  -webkit-text-fill-color: #4b5563 !important;
+  opacity: 1 !important;
+}
+
+/* Ensure Chrome autofill doesn't paint dark/unreadable text */
+html[data-bdm-active="true"] input:-webkit-autofill,
+html[data-bdm-active="true"] input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #111827 !important;
+}
+
 /* Preserve real photos, avatars, videos, charts, and color pickers ONLY.
-   Do NOT target Google One Bar wrapper classes (.gb_A, .gb_d) — they contain
-   the blog/app title text and double-inverting them turns titles dark. */
+   Do NOT target Google One Bar wrapper classes (.gb_A, .gb_d). */
 html[data-bdm-active="true"] img,
 html[data-bdm-active="true"] picture,
 html[data-bdm-active="true"] video,
@@ -44,7 +67,7 @@ html[data-bdm-active="true"] .goog-palette {
   filter: invert(1) hue-rotate(180deg) !important;
 }
 
-/* Preserve inline background-image thumbnails only when they aren't text/heading/bar containers */
+/* Preserve inline background-image thumbnails only when empty */
 html[data-bdm-active="true"] div[style*="background-image"]:empty,
 html[data-bdm-active="true"] span[style*="background-image"]:empty,
 html[data-bdm-active="true"] a[style*="background-image"]:empty {
@@ -54,18 +77,6 @@ html[data-bdm-active="true"] a[style*="background-image"]:empty {
 /* Keep Google Blogger Theme/Preview iframes natural (they show real blog colors) */
 html[data-bdm-active="true"] iframe:not(.editable):not([title*="Compose"]):not([aria-label*="Compose"]) {
   filter: invert(1) hue-rotate(180deg) !important;
-}
-
-/* Never double-invert headings, blog titles, inputs, or nav labels */
-html[data-bdm-active="true"] h1,
-html[data-bdm-active="true"] h2,
-html[data-bdm-active="true"] h3,
-html[data-bdm-active="true"] input,
-html[data-bdm-active="true"] textarea,
-html[data-bdm-active="true"] [role="heading"],
-html[data-bdm-active="true"] header a:not(:has(img)),
-html[data-bdm-active="true"] header span:not(:empty) {
-  filter: none !important;
 }
 
 /* Avoid double-inverting images nested inside other preserved containers */
